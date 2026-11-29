@@ -9,7 +9,7 @@ workflows:
         - 'actions/setup-node@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'pnpm/action-setup@v6.1.1'
-        - 'sarisia/actions-status-discord@v1.16.0'
+        - 'sarisia/actions-status-discord@v1.16.1'
     '.github/workflows/plan-release.yml':
         - 'peter-evans/create-pull-request@v8.1.3'
         - 'release-plan/actions@v1.1.1'
@@ -24,7 +24,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/workflow-lint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'zizmorcore/zizmor-action@v0.8.1'
+        - 'zizmorcore/zizmor-action@v0.9.1'
 dependencies:
     'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd':
         ref: 'v6.0.2'
@@ -56,9 +56,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'github/codeql-action@9b3254085494b55a0f7c4c2b3d2d52cc712ce370':
-        ref: 'v4.39.1'
-        commit: 'sha1-9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
+    'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066':
+        ref: 'v4.39.3'
+        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
     'jakejarvis/s3-sync-action@v0.5.1':
@@ -90,15 +90,15 @@ dependencies:
             - 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd'
             - 'actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e'
             - 'release-plan/actions@6c3ed416f1760caae613744d48eb4b15bceb8012'
-    'sarisia/actions-status-discord@v1.16.0':
-        ref: 'v1.16.0'
-        commit: 'sha1-eb045afee445dc055c18d3d90bd0f244fd062708'
+    'sarisia/actions-status-discord@v1.16.1':
+        ref: 'v1.16.1'
+        commit: 'sha1-74e2ad0c4e57ca8b9ba6aee75d5a7841497bbb87'
         owner_id: 33576079
         repo_id: 223527028
-    'zizmorcore/zizmor-action@v0.8.1':
-        ref: 'v0.8.1'
-        commit: 'sha1-45d7276c9ca790aabd705e31ca99c6185c3e76dd'
+    'zizmorcore/zizmor-action@v0.9.1':
+        ref: 'v0.9.1'
+        commit: 'sha1-a818f16177a5395fc11d3c73577caabaa7119391'
         owner_id: 210636713
         repo_id: 985558803
         uses:
-            - 'github/codeql-action@9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
+            - 'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066'

@@ -258,7 +258,7 @@ jobs:
         env:
           RAISE_ON_DEPRECATION: 'true'
       - name: Notify Discord
-        uses: sarisia/actions-status-discord@v1.16.0
+        uses: sarisia/actions-status-discord@v1.16.1
         if: ${{ failure() && github.event_name == 'schedule' }}
         with:
           webhook: ${{ secrets.CORE_META_WEBHOOK }}
