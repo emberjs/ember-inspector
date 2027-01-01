@@ -454,6 +454,22 @@ module('Data Tab', function (outer) {
       assert.dom(secondRowColumns[2]).hasText('');
     });
 
+    test('Records are removed by id', async function (assert) {
+      await visit('/data/model-types/App.Post/records');
+      assert.dom('[data-test-table-row]').exists({ count: 2 });
+
+      await sendMessage({
+        type: 'data:recordsRemoved',
+        objectIds: ['unknown', 'post-1'],
+      });
+
+      // vertical-collection doesn't render synchronously, await
+      await settled();
+
+      assert.dom('[data-test-table-row]').exists({ count: 1 });
+      assert.dom('[data-test-table-row]').includesText('Hello');
+    });
+
     test('Filtering records', async function (assert) {
       await visit('/data/model-types');
 

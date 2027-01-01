@@ -45,7 +45,18 @@ export default class RecordsRoute extends TabRoute {
   };
 
   removeRecords = (message) => {
-    this._currentModel.splice(message.index, message.count);
+    const model = this._currentModel;
+
+    if (message.objectIds) {
+      message.objectIds.forEach((objectId) => {
+        const index = model.findIndex((x) => x.objectId === objectId);
+        if (index !== -1) {
+          model.splice(index, 1);
+        }
+      });
+    } else {
+      model.splice(message.index, message.count);
+    }
   };
 
   updateRecords = (message) => {

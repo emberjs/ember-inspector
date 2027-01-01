@@ -77,8 +77,18 @@ export default class extends DebugPort {
     this.sendMessage('recordsUpdated', { records });
   }
 
-  recordsRemoved(index, count) {
-    this.sendMessage('recordsRemoved', { index, count });
+  /**
+   * Before Ember 3.26, the data adapter passes the index and the count of the
+   * removed records. Since then, it passes an array of wrapped records. Those
+   * hold the model instances, which can't be cloned, so only send their ids.
+   */
+  recordsRemoved(indexOrRecords, count) {
+    if (Array.isArray(indexOrRecords)) {
+      const objectIds = indexOrRecords.map((record) => guidFor(record.object));
+      this.sendMessage('recordsRemoved', { objectIds });
+    } else {
+      this.sendMessage('recordsRemoved', { index: indexOrRecords, count });
+    }
   }
 
   wrapRecord(record) {
