@@ -128,6 +128,26 @@ module('Acceptance | ember-debug', function (hooks) {
     );
   });
 
+  test('Data tab, when a record is removed', async function (assert) {
+    request('data:getModelTypes');
+
+    const [{ objectId }] = responses['data:modelTypesAdded'].modelTypes;
+    request('data:getRecords', { objectId });
+
+    const { records } = responses['data:recordsAdded'];
+    assert.strictEqual(records.length, 2);
+
+    const posts = this.owner
+      .lookup('route:application')
+      .modelFor('application');
+    this.owner.lookup('service:store').unloadRecord(posts[1]);
+    await settled();
+
+    assert.deepEqual(responses['data:recordsRemoved'].objectIds, [
+      records[1].objectId,
+    ]);
+  });
+
   test('Deprecations tab', async function (assert) {
     request('deprecation:watch');
     await settled();
